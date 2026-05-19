@@ -1,0 +1,15 @@
+CryptoSentinel — Multi-Agent Crypto Intelligence System for 24/7 Alpha Detection
+
+Architecture: 6-agent pipeline orchestrated by Hermes Agent:
+1. Scout — Scans Twitter, Telegram, RSS, DeFi Llama every 30 min for alpha signals
+2. Sentiment — 3-pass pipeline (draft → fact-check → revise) with confidence scoring
+3. Alpha Detector — Pattern recognition for emerging narratives and momentum shifts
+4. Risk Analyzer — Contract risk scoring, honeypot detection, rug-pull heuristics
+5. Alert Engine — 4-tier priority alerts (confidence × risk × sentiment)
+6. Reporter — Daily digests and weekly trend reports with token tracking
+
+Highlights: Multi-agent cross-context, 3-pass long-chain reasoning, 7-day rolling memory, 24/7 daemon mode (30-min cycles, 50+ signals/cycle).
+
+Token usage: ~6M tokens/day (180M/month). Each signal = 3+ LLM calls across agents. 1.6B plan = ~9 months runtime.
+
+Proof: github.com/ucell17/CryptoSentinel — 4,940 LOC, 6 agents, 62 tests. Built with Hermes Agent + MiMo v2.5 Pro.

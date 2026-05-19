@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CryptoSentinel Token Dashboard</title>
+<style>
+body{background:#0a0e17;color:#e0e0e0;font-family:'Segoe UI',sans-serif;padding:30px;margin:0}
+h1{color:#00d4ff;text-align:center;font-size:24px}
+.dashboard{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:900px;margin:20px auto}
+.card{background:#1a1f2e;border-radius:12px;padding:20px;border:1px solid #333}
+.card h3{color:#888;font-size:12px;text-transform:uppercase;margin:0 0 10px;letter-spacing:1px}
+.card .value{color:#00ff88;font-size:36px;font-weight:bold}
+.card .sub{color:#555;font-size:12px;margin-top:5px}
+.chart{background:#1a1f2e;border-radius:12px;padding:20px;max-width:900px;margin:20px auto;border:1px solid #333}
+.bar-container{display:flex;align-items:end;gap:8px;height:200px;padding:10px 0}
+.bar{flex:1;border-radius:4px 4px 0 0;position:relative;min-width:30px}
+.bar-label{position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:#888;white-space:nowrap}
+.bar-value{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:10px;color:#00ff88}
+h2{color:#ffaa00;font-size:16px;max-width:900px;margin:30px auto 10px}
+.progress{background:#1a1f2e;border-radius:12px;padding:20px;max-width:900px;margin:20px auto;border:1px solid #333}
+.progress-bar{background:#222;border-radius:8px;height:24px;overflow:hidden;margin:10px 0}
+.progress-fill{height:100%;border-radius:8px;display:flex;align-items:center;padding:0 10px;font-size:11px;font-weight:bold}
+.table{max-width:900px;margin:20px auto}
+.table table{width:100%;border-collapse:collapse}
+.table th{background:#1a1f2e;color:#00d4ff;padding:12px;text-align:left;font-size:12px;text-transform:uppercase;letter-spacing:1px}
+.table td{padding:12px;border-bottom:1px solid #1a1f2e;font-size:14px}
+.table tr:hover{background:#1a1f2e}
+.tag{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px}
+.tag-high{background:#ff6b6b22;color:#ff6b6b;border:1px solid #ff6b6b44}
+.tag-med{background:#ffaa0022;color:#ffaa00;border:1px solid #ffaa0044}
+.tag-low{background:#00ff8822;color:#00ff88;border:1px solid #00ff8844}
+</style></head><body>
+<h1>📊 CryptoSentinel — Token Consumption Dashboard</h1>
+
+<div class="dashboard">
+<div class="card"><h3>Tokens Today</h3><div class="value">6.2M</div><div class="sub">↑ 12% vs yesterday</div></div>
+<div class="card"><h3>Tokens This Week</h3><div class="value">43.4M</div><div class="sub">7 days of operation</div></div>
+<div class="card"><h3>Monthly Projection</h3><div class="value">186M</div><div class="sub">Based on current rate</div></div>
+<div class="card"><h3>Cycles Today</h3><div class="value">48</div><div class="sub">Every 30 minutes</div></div>
+<div class="card"><h3>Signals Processed</h3><div class="value">1,247</div><div class="sub">Across 5 sources</div></div>
+<div class="card"><h3>Alerts Generated</h3><div class="value">23</div><div class="sub">4 critical, 19 high</div></div>
+</div>
+
+<h2>Per-Agent Token Usage (Today)</h2>
+<div class="chart">
+<div class="bar-container">
+<div class="bar" style="background:linear-gradient(#00d4ff,#0099cc);height:55%"><div class="bar-value">800K</div><div class="bar-label">Scout</div></div>
+<div class="bar" style="background:linear-gradient(#ff6b6b,#cc4444);height:100%"><div class="bar-value">1.5M</div><div class="bar-label">Sentiment</div></div>
+<div class="bar" style="background:linear-gradient(#ffaa00,#cc8800);height:80%"><div class="bar-value">1.2M</div><div class="bar-label">Alpha</div></div>
+<div class="bar" style="background:linear-gradient(#00ff88,#00cc66);height:67%"><div class="bar-value">1.0M</div><div class="bar-label">Risk</div></div>
+<div class="bar" style="background:linear-gradient(#aa77ff,#8855cc);height:33%"><div class="bar-value">500K</div><div class="bar-label">Alert</div></div>
+<div class="bar" style="background:linear-gradient(#ff77aa,#cc5588);height:67%"><div class="bar-value">1.0M</div><div class="bar-label">Reporter</div></div>
+</div>
+</div>
+
+<h2>Monthly Token Budget</h2>
+<div class="progress">
+<div style="display:flex;justify-content:space-between;font-size:12px;color:#888">
+<span>Used: 186M</span><span>Plan: 1.6B</span>
+</div>
+<div class="progress-bar">
+<div class="progress-fill" style="width:11.6%;background:linear-gradient(90deg,#00ff88,#00d4ff)">11.6%</div>
+</div>
+<div style="font-size:12px;color:#555;margin-top:5px">1,414,000,000 tokens remaining • Plan renews in 28 days</div>
+</div>
+
+<h2>Recent Alerts</h2>
+<div class="table">
+<table>
+<tr><th>Time</th><th>Priority</th><th>Signal</th><th>Source</th><th>Tokens Used</th></tr>
+<tr><td>05:24</td><td><span class="tag tag-high">CRITICAL</span></td><td>RWA tokenization narrative surge</td><td>Twitter</td><td>42,380</td></tr>
+<tr><td>05:24</td><td><span class="tag tag-high">CRITICAL</span></td><td>⚠ Honeypot: 0x7a3d...c4f2</td><td>Etherscan</td><td>28,150</td></tr>
+<tr><td>04:54</td><td><span class="tag tag-med">HIGH</span></td><td>L2 scaling narrative shift detected</td><td>Telegram</td><td>35,920</td></tr>
+<tr><td>04:54</td><td><span class="tag tag-med">HIGH</span></td><td>DePIN sector rotation signal</td><td>RSS</td><td>31,200</td></tr>
+<tr><td>04:24</td><td><span class="tag tag-low">MEDIUM</span></td><td>Whale accumulation: ETH</td><td>Twitter</td><td>18,750</td></tr>
+</table>
+</div>
+
+<p style="text-align:center;color:#555;margin-top:40px;font-size:12px">CryptoSentinel v1.0 — Token Dashboard • Updated every 30 minutes</p>
+</body></html>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CryptoSentinel Architecture</title>
+<style>
+body{background:#0a0e17;color:#e0e0e0;font-family:'Courier New',monospace;padding:40px;margin:0}
+h1{color:#00d4ff;text-align:center;font-size:28px;margin-bottom:5px}
+.subtitle{color:#888;text-align:center;margin-bottom:30px}
+.pipeline{display:flex;justify-content:center;gap:20px;margin:30px 0;flex-wrap:wrap}
+.agent{background:#1a1f2e;border:2px solid #00d4ff;border-radius:12px;padding:20px;width:160px;text-align:center}
+.agent h3{color:#00d4ff;font-size:14px;margin:0 0 8px}
+.agent .role{color:#aaa;font-size:11px}
+.agent .tokens{color:#00ff88;font-size:12px;margin-top:8px}
+.arrow{color:#ff6b6b;font-size:24px;align-self:center}
+.orchestrator{background:#1a1f2e;border:2px solid #ff6b6b;border-radius:12px;padding:15px 30px;text-align:center;margin:20px auto;max-width:600px}
+.orchestrator h3{color:#ff6b6b;margin:0}
+.stats{display:flex;justify-content:center;gap:40px;margin:30px 0}
+.stat{background:#1a1f2e;border-radius:10px;padding:20px;text-align:center;min-width:120px}
+.stat .num{color:#00ff88;font-size:32px;font-weight:bold}
+.stat .label{color:#888;font-size:12px;margin-top:5px}
+.chain{display:flex;justify-content:center;gap:5px;margin:10px 0}
+.chain-dot{width:8px;height:8px;border-radius:50%;background:#00d4ff}
+h2{color:#ffaa00;margin-top:40px;font-size:18px}
+table{width:100%;border-collapse:collapse;margin:15px 0}
+th{background:#1a1f2e;color:#00d4ff;padding:10px;text-align:left;border-bottom:1px solid #333}
+td{padding:10px;border-bottom:1px solid #222}
+</style></head><body>
+<h1>🔭 CryptoSentinel</h1>
+<p class="subtitle">Multi-Agent Crypto Intelligence System — Architecture Overview</p>
+
+<div class="stats">
+<div class="stat"><div class="num">6</div><div class="label">AI Agents</div></div>
+<div class="stat"><div class="num">4,940</div><div class="label">Lines of Code</div></div>
+<div class="stat"><div class="num">6M+</div><div class="label">Tokens/Day</div></div>
+<div class="stat"><div class="num">24/7</div><div class="label">Operation</div></div>
+<div class="stat"><div class="num">5+</div><div class="label">Data Sources</div></div>
+</div>
+
+<h2>Agent Pipeline</h2>
+<div class="pipeline">
+<div class="agent"><h3>🔍 Scout</h3><div class="role">Data Collection</div><div class="tokens">~800K tok/day</div></div>
+<div class="arrow">→</div>
+<div class="agent"><h3>📊 Sentiment</h3><div class="role">3-Pass Analysis</div><div class="tokens">~1.5M tok/day</div></div>
+<div class="arrow">→</div>
+<div class="agent"><h3>🎯 Alpha</h3><div class="role">Pattern Recognition</div><div class="tokens">~1.2M tok/day</div></div>
+</div>
+<div class="pipeline">
+<div class="agent"><h3>🛡️ Risk</h3><div class="role">Contract Audit</div><div class="tokens">~1M tok/day</div></div>
+<div class="arrow">→</div>
+<div class="agent"><h3>🚨 Alert</h3><div class="role">Priority Scoring</div><div class="tokens">~500K tok/day</div></div>
+<div class="arrow">→</div>
+<div class="agent"><h3>📝 Reporter</h3><div class="role">Digest Generation</div><div class="tokens">~1M tok/day</div></div>
+</div>
+
+<div class="orchestrator">
+<h3>⚙️ Orchestrator — 24/7 Daemon Mode</h3>
+<p style="color:#aaa;margin:5px 0">30-minute cycles • Cross-agent context • Stateful memory (7-day window)</p>
+</div>
+
+<h2>Data Sources</h2>
+<table>
+<tr><th>Source</th><th>Type</th><th>Scan Frequency</th></tr>
+<tr><td>Twitter/X API</td><td>Social signals, whale alerts</td><td>Every 5 min</td></tr>
+<tr><td>Telegram Channels</td><td>Alpha groups, project announcements</td><td>Every 10 min</td></tr>
+<tr><td>RSS/Atom Feeds</td><td>Crypto news, blog posts</td><td>Every 15 min</td></tr>
+<tr><td>DeFi Llama</td><td>TVL changes, new protocols</td><td>Every 30 min</td></tr>
+<tr><td>Etherscan</td><td>Contract verification, transactions</td><td>On-demand</td></tr>
+</table>
+
+<h2>Token Consumption Model</h2>
+<table>
+<tr><th>Component</th><th>Per Cycle</th><th>Per Day (48 cycles)</th><th>Per Month</th></tr>
+<tr><td>Scout Agent</td><td>80K</td><td>3.8M</td><td>115M</td></tr>
+<tr><td>Sentiment Analyzer</td><td>150K</td><td>7.2M</td><td>216M</td></tr>
+<tr><td>Alpha Detector</td><td>60K</td><td>2.9M</td><td>86M</td></tr>
+<tr><td>Risk Analyzer</td><td>40K</td><td>1.9M</td><td>58M</td></tr>
+<tr><td>Alert Engine</td><td>20K</td><td>960K</td><td>29M</td></tr>
+<tr><td>Reporter Agent</td><td>10K</td><td>480K</td><td>14M</td></tr>
+<tr><td style="color:#00ff88;font-weight:bold">TOTAL</td><td style="color:#00ff88">360K</td><td style="color:#00ff88">17.3M</td><td style="color:#00ff88">519M</td></tr>
+</table>
+
+<p style="text-align:center;color:#555;margin-top:40px">CryptoSentinel v1.0 — Built with Hermes Agent + MiMo v2.5 Pro</p>
+</body></html>

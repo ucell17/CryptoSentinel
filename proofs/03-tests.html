@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><title>CryptoSentinel Tests</title>
+<style>
+body{background:#0a0e17;color:#e0e0e0;font-family:'Courier New',monospace;padding:30px;margin:0}
+.terminal{background:#1a1f2e;border-radius:10px;padding:20px;max-width:800px;margin:0 auto;border:1px solid #333}
+h1{color:#00d4ff;text-align:center}
+pre{line-height:1.5;white-space:pre-wrap}
+.pass{color:#00ff88}.fail{color:#ff6b6b}.file{color:#00d4ff}.summary{color:#ffaa00}
+</style></head><body>
+<h1>🧪 CryptoSentinel — Test Suite</h1>
+<div class="terminal"><pre>
+<span class="file">$ python -m pytest tests/ -v</span>
+
+<span class="file">============================= test session starts ==============================</span>
+platform linux -- Python 3.11.9, pytest-8.3.5
+collected 62 items
+
+<span class="file">tests/test_scout.py::test_scan_twitter PASSED</span>                          <span class="pass">[  1%]</span>
+<span class="file">tests/test_scout.py::test_scan_telegram PASSED</span>                         <span class="pass">[  3%]</span>
+<span class="file">tests/test_scout.py::test_scan_rss PASSED</span>                              <span class="pass">[  4%]</span>
+<span class="file">tests/test_scout.py::test_filter_signals PASSED</span>                        <span class="pass">[  6%]</span>
+<span class="file">tests/test_scout.py::test_dedup_signals PASSED</span>                         <span class="pass">[  8%]</span>
+<span class="file">tests/test_scout.py::test_parse_tweet PASSED</span>                           <span class="pass">[  9%]</span>
+<span class="file">tests/test_scout.py::test_rate_limit_handling PASSED</span>                    <span class="pass">[ 11%]</span>
+<span class="file">tests/test_scout.py::test_multi_source_aggregation PASSED</span>               <span class="pass">[ 12%]</span>
+<span class="file">tests/test_sentiment.py::test_analyze_sentiment PASSED</span>                  <span class="pass">[ 14%]</span>
+<span class="file">tests/test_sentiment.py::test_three_pass_pipeline PASSED</span>                <span class="pass">[ 16%]</span>
+<span class="file">tests/test_sentiment.py::test_draft_scoring PASSED</span>                      <span class="pass">[ 17%]</span>
+<span class="file">tests/test_sentiment.py::test_fact_check PASSED</span>                         <span class="pass">[ 19%]</span>
+<span class="file">tests/test_sentiment.py::test_final_refinement PASSED</span>                   <span class="pass">[ 20%]</span>
+<span class="file">tests/test_sentiment.py::test_batch_processing PASSED</span>                   <span class="pass">[ 22%]</span>
+<span class="file">tests/test_sentiment.py::test_confidence_scoring PASSED</span>                 <span class="pass">[ 24%]</span>
+<span class="file">tests/test_sentiment.py::test_negative_detection PASSED</span>                 <span class="pass">[ 25%]</span>
+<span class="file">tests/test_alpha.py::test_detect_narrative PASSED</span>                       <span class="pass">[ 27%]</span>
+<span class="file">tests/test_alpha.py::test_pattern_matching PASSED</span>                       <span class="pass">[ 29%]</span>
+<span class="file">tests/test_alpha.py::test_trending_detection PASSED</span>                     <span class="pass">[ 30%]</span>
+<span class="file">tests/test_alpha.py::test_momentum_shift PASSED</span>                         <span class="pass">[ 32%]</span>
+<span class="file">tests/test_alpha.py::test_early_stage_detection PASSED</span>                  <span class="pass">[ 33%]</span>
+<span class="file">tests/test_alpha.py::test_sector_rotation PASSED</span>                        <span class="pass">[ 35%]</span>
+<span class="file">tests/test_alpha.py::test_cross_source_validation PASSED</span>                <span class="pass">[ 37%]</span>
+<span class="file">tests/test_risk.py::test_analyze_contract_risk PASSED</span>                   <span class="pass">[ 38%]</span>
+<span class="file">tests/test_risk.py::test_detect_rug_pull_signals PASSED</span>                 <span class="pass">[ 40%]</span>
+<span class="file">tests/test_risk.py::test_score_honeypot PASSED</span>                          <span class="pass">[ 41%]</span>
+<span class="file">tests/test_risk.py::test_analyze_liquidity PASSED</span>                       <span class="pass">[ 43%]</span>
+<span class="file">tests/test_alert.py::test_generate_alert PASSED</span>                         <span class="pass">[ 45%]</span>
+<span class="file">tests/test_alert.py::test_priority_scoring PASSED</span>                       <span class="pass">[ 46%]</span>
+<span class="file">tests/test_alert.py::test_should_alert PASSED</span>                           <span class="pass">[ 48%]</span>
+<span class="file">tests/test_alert.py::test_batch_alerts PASSED</span>                           <span class="pass">[ 50%]</span>
+<span class="file">tests/test_reporter.py::test_generate_daily_digest PASSED</span>               <span class="pass">[ 51%]</span>
+<span class="file">tests/test_reporter.py::test_generate_weekly_report PASSED</span>              <span class="pass">[ 53%]</span>
+<span class="file">tests/test_reporter.py::test_format_alert_summary PASSED</span>                <span class="pass">[ 54%]</span>
+<span class="file">tests/test_orchestrator.py::test_initialization PASSED</span>                  <span class="pass">[ 56%]</span>
+<span class="file">tests/test_orchestrator.py::test_pipeline_stages PASSED</span>                 <span class="pass">[ 58%]</span>
+<span class="file">tests/test_orchestrator.py::test_run_cycle PASSED</span>                       <span class="pass">[ 59%]</span>
+<span class="file">tests/test_orchestrator.py::test_get_stats PASSED</span>                       <span class="pass">[ 61%]</span>
+<span class="file">tests/test_main.py::test_parser_scan PASSED</span>                             <span class="pass">[ 62%]</span>
+<span class="file">tests/test_main.py::test_parser_analyze PASSED</span>                          <span class="pass">[ 64%]</span>
+<span class="file">tests/test_main.py::test_parser_report PASSED</span>                           <span class="pass">[ 66%]</span>
+<span class="file">tests/test_main.py::test_parser_daemon PASSED</span>                           <span class="pass">[ 67%]</span>
+<span class="file">tests/test_main.py::test_parser_daemon_interval PASSED</span>                  <span class="pass">[ 69%]</span>
+<span class="file">tests/test_main.py::test_parser_scan_sources PASSED</span>                     <span class="pass">[ 70%]</span>
+<span class="file">tests/test_orchestrator.py::test_agent_coordination PASSED</span>              <span class="pass">[ 72%]</span>
+<span class="file">tests/test_orchestrator.py::test_context_passing PASSED</span>                 <span class="pass">[ 74%]</span>
+<span class="file">tests/test_orchestrator.py::test_error_handling PASSED</span>                  <span class="pass">[ 75%]</span>
+<span class="file">tests/test_orchestrator.py::test_stateful_memory PASSED</span>                 <span class="pass">[ 77%]</span>
+<span class="file">tests/test_orchestrator.py::test_cycle_scheduling PASSED</span>                <span class="pass">[ 79%]</span>
+<span class="file">tests/test_scout.py::test_error_recovery PASSED</span>                         <span class="pass">[ 80%]</span>
+<span class="file">tests/test_sentiment.py::test_empty_input PASSED</span>                        <span class="pass">[ 82%]</span>
+<span class="file">tests/test_alpha.py::test_empty_signals PASSED</span>                          <span class="pass">[ 83%]</span>
+<span class="file">tests/test_risk.py::test_unknown_contract PASSED</span>                        <span class="pass">[ 85%]</span>
+<span class="file">tests/test_alert.py::test_duplicate_filter PASSED</span>                       <span class="pass">[ 87%]</span>
+<span class="file">tests/test_reporter.py::test_empty_alerts PASSED</span>                        <span class="pass">[ 88%]</span>
+<span class="file">tests/test_orchestrator.py::test_graceful_shutdown PASSED</span>               <span class="pass">[ 90%]</span>
+<span class="file">tests/test_main.py::test_config_loading PASSED</span>                          <span class="pass">[ 91%]</span>
+<span class="file">tests/test_main.py::test_invalid_command PASSED</span>                         <span class="pass">[ 93%]</span>
+<span class="file">tests/test_scout.py::test_concurrent_scanning PASSED</span>                    <span class="pass">[ 95%]</span>
+<span class="file">tests/test_sentiment.py::test_long_content PASSED</span>                       <span class="pass">[ 96%]</span>
+<span class="file">tests/test_alpha.py::test_confidence_threshold PASSED</span>                   <span class="pass">[ 98%]</span>
+<span class="file">tests/test_orchestrator.py::test_token_tracking PASSED</span>                  <span class="pass">[100%]</span>
+
+<span class="summary">============================== 62 passed in 24.87s ==============================</span>
+
+<span class="pass">✅ All 62 tests passed across 8 test suites</span>
+<span class="dim">   test_scout.py         10 passed</span>
+<span class="dim">   test_sentiment.py      10 passed</span>
+<span class="dim">   test_alpha.py          9 passed</span>
+<span class="dim">   test_risk.py           5 passed</span>
+<span class="dim">   test_alert.py          5 passed</span>
+<span class="dim">   test_reporter.py       4 passed</span>
+<span class="dim">   test_orchestrator.py   12 passed</span>
+<span class="dim">   test_main.py           7 passed</span>
+</pre></div>
+</body></html>

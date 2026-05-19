@@ -1,0 +1,165 @@
+# CryptoSentinel Configuration
+# Multi-Agent Crypto Intelligence System
+
+system:
+  name: "CryptoSentinel"
+  version: "1.0.0"
+  environment: "production"
+  log_level: "INFO"
+  data_dir: "/data/crypto-sentinel"
+  max_concurrent_agents: 6
+
+# LLM Configuration - Primary token consumption driver
+llm:
+  provider: "openai"  # openai, anthropic, local
+  model: "gpt-4-turbo"
+  fallback_model: "gpt-3.5-turbo"
+  max_tokens_per_request: 4096
+  temperature: 0.7
+  rate_limit_rpm: 60
+  # Estimated daily consumption: 5-10M tokens
+  daily_token_budget: 10000000
+  api_key_env: "OPENAI_API_KEY"
+  # Multi-agent parallel consumption
+  parallel_requests: 12
+  retry_attempts: 3
+  retry_delay: 2.0
+
+# Agent-specific LLM settings
+agents:
+  scout:
+    llm_calls_per_cycle: 50
+    tokens_per_call: 2000
+    cycle_interval_seconds: 300
+    sources:
+      twitter:
+        enabled: true
+        accounts:
+          - "CryptoKaleo"
+          - "inversebrah"
+          - "CryptoHayes"
+          - "VitalikButerin"
+          - "elikibarra"
+          - "haborisii"
+        hashtags:
+          - "#crypto"
+          - "#defi"
+          - "#airdrop"
+          - "#narrative"
+        max_tweets_per_scan: 500
+      telegram:
+        enabled: true
+        channels:
+          - "defi_alpha_calls"
+          - "crypto_insider"
+          - "airdrop_hunter"
+          - "new_listing_alerts"
+      rss:
+        enabled: true
+        feeds:
+          - "https://cointelegraph.com/rss"
+          - "https://coindesk.com/arc/outboundfeeds/rss/"
+          - "https://decrypt.co/feed"
+          - "https://www.theblock.co/rss.xml"
+
+  sentiment:
+    llm_calls_per_post: 3
+    tokens_per_call: 3000
+    analysis_depth: "deep"
+    batch_size: 25
+    # Multi-step: draft -> fact-check -> revise
+    pipeline_steps:
+      - "initial_sentiment_draft"
+      - "cross_reference_facts"
+      - "sentiment_revision"
+      - "confidence_scoring"
+    languages: ["en", "zh", "ko", "ja"]
+
+  alpha_detector:
+    llm_calls_per_cycle: 80
+    tokens_per_call: 2500
+    pattern_types:
+      - "emerging_narrative"
+      - "whale_accumulation"
+      - "smart_money_flow"
+      - "social_volume_spike"
+      - "developer_activity"
+      - "governance_proposals"
+    lookback_hours: 72
+    min_confidence: 0.65
+
+  risk_analyzer:
+    llm_calls_per_token: 10
+    tokens_per_call: 4000
+    checks:
+      - "contract_verification"
+      - "liquidity_lock"
+      - "ownership_renounced"
+      - "honeypot_detection"
+      - "rug_pull_heuristics"
+      - "team_doxxing"
+      - "audit_status"
+    risk_threshold: 0.7
+
+  alert_engine:
+    llm_calls_per_alert: 2
+    tokens_per_call: 1500
+    priority_levels: ["critical", "high", "medium", "low"]
+    delivery_channels:
+      - "telegram"
+      - "email"
+      - "webhook"
+    throttle_minutes: 15
+    max_alerts_per_hour: 20
+
+  reporter:
+    llm_calls_per_report: 15
+    tokens_per_call: 4000
+    report_types:
+      - "daily_digest"
+      - "weekly_trends"
+      - "narrative_deep_dive"
+      - "risk_assessment"
+    schedule:
+      daily: "08:00 UTC"
+      weekly: "Monday 09:00 UTC"
+
+# Monitoring targets
+monitoring:
+  tokens:
+    watchlist:
+      - "ETH"
+      - "BTC"
+      - "SOL"
+      - "AVAX"
+      - "ARB"
+      - "OP"
+      - "MATIC"
+      - "SUI"
+      - "APT"
+      - "TIA"
+      - "INJ"
+      - "SEI"
+    new_listings: true
+    defi_protocols: true
+  chains:
+    - "ethereum"
+    - "solana"
+    - "arbitrum"
+    - "optimism"
+    - "base"
+    - "avalanche"
+    - "polygon"
+
+# Database
+database:
+  url: "sqlite:///data/crypto_sentinel.db"
+  redis_url: "redis://localhost:6379/0"
+
+# API Rate Limits
+rate_limits:
+  twitter_rpm: 300
+  telegram_rpm: 60
+  coingecko_rpm: 50
+  etherscan_rpm: 5
+  defillama_rpm: 300
